@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوشن إزالة الشعر Bella</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif;}
+    body {background: #f7f7f7; color: #333; direction: rtl;}
+    .container {max-width: 650px; margin: 50px auto; background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 0 15px rgba(0,0,0,0.1);}
+    h1 {text-align: center; color: #e91e63; margin-bottom: 10px;}
+    p.sub {text-align: center; color: #555; margin-bottom: 25px; line-height: 1.6;}
+    form {display: flex; flex-direction: column; gap: 15px;}
+    input, button, select {padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;}
+    input:focus, select:focus {outline: none; border-color: #e91e63;}
+    label {font-weight: bold; margin-bottom: 5px;}
+    button {background: #e91e63; color: #fff; cursor: pointer; transition: 0.3s; font-size: 17px;}
+    button:hover {background: #c2185b;}
+    .footer {text-align: center; color: #777; margin-top: 30px; font-size: 14px;}
+    .offers {display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px;}
+    .offer {
+      border: 2px solid #eee;
+      border-radius: 10px;
+      padding: 15px;
+      width: 48%;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .offer:hover {border-color: #e91e63;}
+    .offer input {margin-top: 10px;}
+    .selected {border-color: #e91e63; background: #fff4f8;}
+    @media(max-width:600px){
+      .offers {flex-direction: column;}
+      .offer {width: 100%;}
+    }
+  </style>
+
+  <!-- ✅ Facebook Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n; n.push=n; n.loaded=!0;n.version='2.0';
+    n.queue=[]; t=b.createElement(e);t.async=!0;
+    t.src=v; s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1302281691617529'); 
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1302281691617529&ev=PageView&noscript=1"/></noscript>
+</head>
+
+<body>
+  <div class="container">
+    <h1>لوشن إزالة الشعر Bella</h1>
+    <p class="sub">اختاري العرض المناسب ليكِ واحصلي على بشرة ناعمة خالية من الشعر في دقائق 💖</p>
+
+    <form id="orderForm">
+      <div class="offers">
+        <label class="offer">
+          <h3>💎 العرض الأول</h3>
+          <p>عبوة واحدة بسعر <strong>149 جنيه</strong></p>
+          <input type="radio" name="offer" value="عبوة واحدة - 149 جنيه" required />
+        </label>
+        <label class="offer">
+          <h3>🎁 العرض الثاني</h3>
+          <p>عبوتين + واحدة مجانًا بسعر <strong>249 جنيه</strong></p>
+          <input type="radio" name="offer" value="عبوتين + واحدة مجانا - 249 جنيه" required />
+        </label>
+      </div>
+
+      <input type="text" name="name" placeholder="الاسم بالكامل" required />
+      <input type="tel" name="phone" placeholder="رقم الموبايل" required />
+
+      <button type="submit" id="submitBtn">إرسال الطلب</button>
+    </form>
+
+    <div class="footer">
+      جميع الحقوق محفوظة © 2025 Bella
+    </div>
+  </div>
+
+  <script>
+    const offers = document.querySelectorAll('.offer');
+    offers.forEach(offer => {
+      offer.addEventListener('click', () => {
+        offers.forEach(o => o.classList.remove('selected'));
+        offer.classList.add('selected');
+        offer.querySelector('input').checked = true;
+      });
+    });
+
+    const form = document.getElementById('orderForm');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'انتظر قليلاً...';
+      btn.style.background = '#999';
+
+      const data = new FormData(form);
+
+      fetch('https://script.google.com/macros/s/AKfycbzuZJ7gtSAnwPi8RQKOThHlrdrd-uod59G4rEc1CsvHygqdVv4fxfLLWSuIgqbGuDqJSg/exec', {
+        method: 'POST',
+        body: data
+      })
+      .then(res => {
+        fbq('track', 'Lead');
+        btn.textContent = 'تم إرسال طلبك بنجاح ✅';
+        btn.style.background = '#4CAF50';
+        form.reset();
+      })
+      .catch(err => {
+        alert('حدث خطأ أثناء الإرسال، حاول مرة أخرى.');
+        btn.disabled = false;
+        btn.textContent = 'إرسال الطلب';
+        btn.style.background = '#e91e63';
+      });
+    });
+  </script>
+</body>
+</html>
